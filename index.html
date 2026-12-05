@@ -386,6 +386,12 @@ body>h1{display:none}
 #storyPanel .story-progress-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#43e9bd,#65cfff)}
 #storyPanel button{width:100%;margin-top:10px}
 #storyPanel button:disabled{opacity:.65;cursor:not-allowed;filter:saturate(.65)}
+#storyPanel #openStoryLoreButton{border-color:#b99aff;background:linear-gradient(105deg,#34246d,#563a91);box-shadow:inset 0 1px #ffffff33,0 0 14px #a88aff44}
+#storyPanel .story-lore-section{margin:13px 0;padding:14px;border:1px solid #5a9d9b88;border-radius:12px;background:linear-gradient(135deg,#102b3d,#151b39)}
+#storyPanel .story-lore-section h3{margin:0 0 8px;color:#a9ffe4;font-size:16px}
+#storyPanel .story-lore-section p,#storyPanel .story-lore-section li{color:#d5e8ef;font-size:13px;line-height:1.8}
+#storyPanel .story-lore-section ul,#storyPanel .story-lore-section ol{padding-left:22px;margin:7px 0}
+#storyPanel #backFromStoryLoreButton{border-color:#6df5d0;background:linear-gradient(100deg,#124d48,#176b65)}
 /* NEON ADVENTURE ONLINE foundation */
 #onlinePanel{display:none;position:fixed;inset:0;z-index:1200;background:rgba(3,7,24,.88);backdrop-filter:blur(8px);padding:18px;overflow:auto}
 #onlinePanel .online-shell{width:min(100%,560px);margin:8vh auto;padding:22px;border:1px solid #32eaff;border-radius:18px;background:linear-gradient(145deg,#101d43,#090d25);box-shadow:0 0 28px #00dfff55;color:#effcff;text-align:left}
@@ -577,7 +583,7 @@ body>h1{display:none}
 </svg>
 <button id="spaceHellSecret" type="button" aria-label="隠しステージ SPACE HELL に入る" title="秘密の入口"></button>
 </div>
-<p class="hero-subtitle">✦ EXPLORE THE UNKNOWN ✦</p><p class="game-version">VER 2.64</p><p style="margin:4px auto 10px;color:#ffd66b;font-size:13px;font-weight:800">STORY DEVELOPMENT / ADMIN TEST ONLY</p>
+<p class="hero-subtitle">✦ EXPLORE THE UNKNOWN ✦</p><p class="game-version">VER 2.65</p><p style="margin:4px auto 10px;color:#ffd66b;font-size:13px;font-weight:800">STORY DEVELOPMENT / ADMIN TEST ONLY</p>
 <div class="home-buttons">
 <button id="startGame">▶　STAGE SELECT</button>
 <div id="stageSelect"><b>SELECT WORLD</b><button id="world1Select">🌿 WORLD 1 : GREEN FOREST</button><button id="world2Select" disabled>🌋 WORLD 2 : LAVA LAND 🔒</button><button id="world3Select" disabled>☁️ WORLD 3 : SKY KINGDOM 🔒</button><button id="world4Select" disabled>🌌 WORLD 4 : COSMIC ABYSS 🔒</button><div id="customStageMenu" style="margin-top:12px;padding-top:10px;border-top:1px solid #48dfff66"><b>🧩 MY STAGES</b><div id="customStageButtons"></div></div></div>
@@ -604,9 +610,56 @@ body>h1{display:none}
    <div class="story-progress"><span>STORY PROGRESS</span><strong>1-1 実装済み / 開発中</strong></div>
    <div class="story-progress-track"><span style="width:20%"></span></div>
    <button id="storyStartButton" type="button">▶ PLAY　/　1-1 草原の町</button>
+   <button id="openStoryLoreButton" type="button">📚 物語の設定を読む</button>
   </div>
   <p class="story-footnote">ストーリーはWORLDごとに順番に実装します。開発中はアドミンのみテストプレイできます。</p>
   <button id="closeStoryPanel" type="button">CLOSE</button>
+  <section id="storyLorePage" aria-labelledby="storyLoreTitle" style="display:none">
+   <div class="story-kicker">NEON ADVENTURE / WORLD GUIDE</div>
+   <h2 id="storyLoreTitle">📚 物語の設定</h2>
+   <p class="story-intro">このページでは、冒険の始まりから世界の仕組み、登場人物、各地方について確認できます。</p>
+   <article class="story-lore-section">
+    <h3>🌌 物語のあらすじ</h3>
+    <p>広大な世界の各地で、自然の異変や魔物の凶暴化、古代遺跡の異常な反応が起こり始める。主人公は各地方を巡り、異変の手がかりを追うことになる。</p>
+    <p>調査の先で見つかるのは、世界各地に散らばった5つのカケラ。カケラを集め、その力と秘密を解き明かすことが、長い冒険の大きな目的となる。</p>
+   </article>
+   <article class="story-lore-section">
+    <h3>🧑 主人公</h3>
+    <p>プレイヤー自身が名前と性別を選ぶ。勇敢で好奇心旺盛な中級冒険者で、剣を主な武器とし、風属性の魔法も扱う。</p>
+    <p>旅の中で仲間と出会い、各地の人々を助けながら、世界に起きている異変の真相へ近づいていく。</p>
+   </article>
+   <article class="story-lore-section">
+    <h3>⚔️ 旅の仲間</h3>
+    <p>主人公とは反対の性別。冷静沈着で知的な剣士であり、かつて主人公たちと敵対していた組織に所属している。</p>
+    <p>仲間になるまでの経緯や、組織との関係は物語の中で明らかになっていく。</p>
+   </article>
+   <article class="story-lore-section">
+    <h3>🗺️ 世界と4つの地方</h3>
+    <ul>
+     <li><strong>草原地方：</strong>自然豊かな土地。物語の始まりの場所。</li>
+     <li><strong>マグマ地方：</strong>溶岩や火山の環境が広がる地方。</li>
+     <li><strong>空の地方：</strong>空に浮かぶ場所や高所が舞台となる地方。</li>
+     <li><strong>機械都市：</strong>機械技術が発達した都市とその周辺。</li>
+    </ul>
+    <p>それぞれの地方に、世界の異変と5つのカケラにつながる手がかりが隠されている。</p>
+   </article>
+   <article class="story-lore-section">
+    <h3>💠 5つのカケラ</h3>
+    <p>カケラは世界各地に散らばった重要な存在。集めることで主人公の能力やスキル、魔法の力を強化できる。すべてのカケラに関わる謎を解くことが、物語全体を貫く目標となる。</p>
+   </article>
+   <article class="story-lore-section">
+    <h3>🌿 WORLD 1：草原地方</h3>
+    <ol>
+     <li><strong>1-1 草原の町：</strong>町の人々から話を聞き、草原の異変を知る。</li>
+     <li><strong>1-2 異変の草原：</strong>枯れ始めた草木や凶暴化した魔物を調査する。</li>
+     <li><strong>1-3 研究者の救出：</strong>魔物に襲われている研究者を助け、古代遺跡の情報を得る。</li>
+     <li><strong>1-4 古代遺跡：</strong>自然と古代技術が交わる遺跡の謎を解き、カケラの手がかりを追う。</li>
+     <li><strong>1-5 遺跡の最深部：</strong>遺跡の守護者に挑み、「生命のカケラ」を手にする。</li>
+    </ol>
+   </article>
+   <p class="story-footnote">※未実装のステージや物語の詳細は、開発の進行に合わせて追加・更新されます。</p>
+   <button id="backFromStoryLoreButton" type="button">← STORYに戻る</button>
+  </section>
  </div>
 </div>
 
@@ -2026,8 +2079,10 @@ document.getElementById("homeButton").onclick=returnHome;
 document.getElementById("clearHomeButton").onclick=returnHome;
 document.getElementById("clearRestartButton").onclick=restart;
 document.getElementById("nextStageButton").onclick=()=>{if(worldNumber===1&&world2Unlocked){loadWorld2();gameStarted=true;document.getElementById("clearPanel").style.display="none";saveGame()}else if(worldNumber===2&&world3Unlocked){loadWorld3();gameStarted=true;document.getElementById("clearPanel").style.display="none";saveGame()}else if(worldNumber===3&&world4Unlocked){loadWorld4();gameStarted=true;document.getElementById("clearPanel").style.display="none";saveGame()}};
-document.getElementById("storyToggle").onclick=()=>{document.getElementById("storyPanel").style.display="block";};
-document.getElementById("closeStoryPanel").onclick=()=>{document.getElementById("storyPanel").style.display="none";};
+document.getElementById("storyToggle").onclick=()=>{document.getElementById("storyPanel").style.display="block";document.getElementById("storyLorePage").style.display="none";document.querySelector("#storyPanel .story-intro").style.display="";document.querySelector("#storyPanel .story-world-card").style.display="";document.querySelector("#storyPanel .story-footnote").style.display="";document.getElementById("closeStoryPanel").style.display="";document.getElementById("storyTitle").style.display="";};
+document.getElementById("openStoryLoreButton").onclick=()=>{document.querySelector("#storyPanel .story-intro").style.display="none";document.querySelector("#storyPanel .story-world-card").style.display="none";document.querySelector("#storyPanel .story-footnote").style.display="none";document.getElementById("closeStoryPanel").style.display="none";document.getElementById("storyTitle").style.display="none";document.getElementById("storyLorePage").style.display="block";};
+document.getElementById("backFromStoryLoreButton").onclick=()=>{document.getElementById("storyLorePage").style.display="none";document.querySelector("#storyPanel .story-intro").style.display="";document.querySelector("#storyPanel .story-world-card").style.display="";document.querySelector("#storyPanel .story-footnote").style.display="";document.getElementById("closeStoryPanel").style.display="";document.getElementById("storyTitle").style.display="";};
+document.getElementById("closeStoryPanel").onclick=()=>{document.getElementById("storyPanel").style.display="none";document.getElementById("storyLorePage").style.display="none";};
 document.getElementById("storyPanel").addEventListener("click",e=>{if(e.target.id==="storyPanel")e.currentTarget.style.display="none"});
 document.getElementById("onlineToggle").onclick=()=>{document.getElementById("onlinePanel").style.display="block";};
 document.getElementById("closeOnlinePanel").onclick=()=>{document.getElementById("onlinePanel").style.display="none";};
